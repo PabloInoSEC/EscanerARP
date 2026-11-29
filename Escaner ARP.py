@@ -1,4 +1,12 @@
 import scapy.all as scapy
+import subprocess
+import argparse
+
+# =========================== # argparse # ========================= #
+
+parser = argparse.ArgumentParser(description="Escaneo ARP de red local")
+parser.add_argument("-ip" , "--i" , help = "Rango de dirección IP a escanear, debe ir con CIDR.")
+args = argparse()
 
 # ========================== # FUNCIONES # ========================= #
 
@@ -24,12 +32,15 @@ def parsing(respondidos): # Para acceder a los elementos de respondidos usamos u
     for elementos in respondidos: # Cada elemento de respondido conssta de un paquete de solicitud y un paquete de respuesta, nosotros sólo queremos las respuestas, que son [1]
         print(f"IP: {elementos[1].psrc} MAC: {elementos[1].hwsrc}") # Como la respuesta es un efecto, un paquete
 
+
+# ========================== ENTRADAS =====================================# 
+
+
 # ========================== # LLAMADA A LAS FUNCIONES # ========================= #
 
-ethernet = armado_Ether("ff:ff:ff:ff:ff:ff") #Solo llamadas y los valores.
-arp = armado_ARP("192.168.1.0/24")
-paquete2 = encapsulado(ethernet , arp)
-respondidos =envio_paquete(paquete2)
+paquete2 = encapsulado(armado_Ether("ff:ff:ff:ff:ff:ff") , armado_ARP(args)) #Solo llamadas y los valores.
+
+respondidos = envio_paquete(paquete2)
 final = parsing(respondidos)
 
 
