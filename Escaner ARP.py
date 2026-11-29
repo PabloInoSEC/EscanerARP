@@ -1,12 +1,11 @@
 import scapy.all as scapy
-import subprocess
 import argparse
 
 # =========================== # argparse # ========================= #
 
-parser = argparse.ArgumentParser(description="Escaneo ARP de red local")
+parser = argparse.ArgumentParser(description="Escaneo ARP de red local. Hecho por Pablo Inostroza, propósito educativo.")
 parser.add_argument("-ip" , "--i" , help = "Rango de dirección IP a escanear, debe ir con CIDR.")
-args = argparse()
+args = parser.parse_args()
 
 # ========================== # FUNCIONES # ========================= #
 
@@ -38,7 +37,7 @@ def parsing(respondidos): # Para acceder a los elementos de respondidos usamos u
 
 # ========================== # LLAMADA A LAS FUNCIONES # ========================= #
 
-paquete2 = encapsulado(armado_Ether("ff:ff:ff:ff:ff:ff") , armado_ARP(args)) #Solo llamadas y los valores.
+paquete2 = encapsulado(armado_Ether("ff:ff:ff:ff:ff:ff") , armado_ARP(args.i)) #Solo llamadas y los valores.
 
 respondidos = envio_paquete(paquete2)
 final = parsing(respondidos)
