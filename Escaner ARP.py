@@ -32,8 +32,6 @@ def parsing(respondidos): # Para acceder a los elementos de respondidos usamos u
         print(f"IP: {elementos[1].psrc} MAC: {elementos[1].hwsrc}") # Como la respuesta es un efecto, un paquete
 
 
-# ========================== ENTRADAS =====================================# 
-
 
 # ========================== # LLAMADA A LAS FUNCIONES # ========================= #
 
