@@ -3,9 +3,9 @@ import argparse
 
 # =========================== # argparse # ========================= #
 
-parser = argparse.ArgumentParser(description="Escaneo ARP de red local. Hecho por Pablo Inostroza, propósito educativo.")
-parser.add_argument("-ip" , "--i" , help = "Rango de dirección IP a escanear, debe ir con CIDR.")
-args = parser.parse_args()
+parser = argparse.ArgumentParser(description="Escaneo ARP de red local. Hecho por Pablo Inostroza, propósito educativo.") # Parser es una variable de clase ArgumentParser, del módulo argparse. Se crea el objeto para acceder a los atributos de la clase.
+parser.add_argument("-ip" , "--i" , help = "Rango de dirección IP a escanear, debe ir con CIDR.") # add argument es un atributo del objeto de la clase ArgumentParser, con este podemos crear opciones como -ip, además viene la opción help
+args = parser.parse_args() # COn este atributo se lee la entra de lusuario y la almacena en args.
 
 # ========================== # FUNCIONES # ========================= #
 
@@ -28,17 +28,16 @@ def envio_paquete(paquete2):
     return respondidos
 
 def parsing(respondidos): # Para acceder a los elementos de respondidos usamos un bucle
-    for elementos in respondidos: # Cada elemento de respondido conssta de un paquete de solicitud y un paquete de respuesta, nosotros sólo queremos las respuestas, que son [1]
+    for elementos in respondidos: # Cada elemento de respondido conssta de un paquete de solicitud y un paquete de respuesta, nosotros sólo queremos las respuestas, que es [1]
         print(f"IP: {elementos[1].psrc} MAC: {elementos[1].hwsrc}") # Como la respuesta es un efecto, un paquete
 
 
 
 # ========================== # LLAMADA A LAS FUNCIONES # ========================= #
 
-paquete2 = encapsulado(armado_Ether("ff:ff:ff:ff:ff:ff") , armado_ARP(args.i)) #Solo llamadas y los valores.
+paquete2 = encapsulado(armado_Ether("ff:ff:ff:ff:ff:ff") , armado_ARP(args.i)) # Se deberán obtener los valorse de las funciones llamadas armado_Ether y armado_ARP para que sean valores de la función encapsulado, este valor (que es el return respondido) se almacena en paquete2
 
-respondidos = envio_paquete(paquete2)
-final = parsing(respondidos)
+parsing(envio_paquete(paquete2)) # Dentro de la función se imprime lo necesariop.
 
 
 
